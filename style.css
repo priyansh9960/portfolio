@@ -1,8 +1,52 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     background: linear-gradient(135deg, #ffffff 20%, #727bca 100%);
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
+    overflow-x: hidden;
+}
+
+/* Smooth, momentum scrolling + iOS touch optimization */
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: y proximity;
+}
+
+/* Prevent overscroll bounce from affecting layout */
+body {
+    overscroll-behavior-y: contain;
+}
+
+/* Sections snap into place like modern mobile UIs */
+section {
+    scroll-snap-align: start;
+    scroll-margin-top: 90px; /* space under sticky header */
+}
+
+/* Generic glass style (used across cards for iPhone-like glassmorphism) */
+.glass {
+    background: rgba(255,255,255,0.35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+/* Subtle reveal animation for in-view elements */
+.reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 520ms cubic-bezier(.2,.9,.2,1), transform 520ms cubic-bezier(.2,.9,.2,1);
+}
+.reveal.in-view {
+    opacity: 1;
+    transform: none;
 }
 
 header {
@@ -52,20 +96,138 @@ nav {
 }
 
 @media (max-width: 800px) {
+    /* Keep logo + hamburger on one row for quick access, links hidden under header */
     nav {
-        flex-direction: column;
-        align-items: flex-start;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
         gap: 0.5rem;
     }
 
-    .nav-links {
-        flex-direction: column;
-        width: 100%;
+    /* Keep logo left and hamburger on the right by default on small screens */
+    .logo { order: 0; margin-left: 0; }
+    
+    .hamburger { 
+        display: inline-flex; 
+        order: 2; 
     }
 
-    .nav-links a {
-        padding: 0.5rem 0;
+    /* Make the nav-links slide down from the top (drawer from top) */
+    .nav-links {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 64px; /* below the header */
+        transform: translateY(-150%);
+        background: rgba(255, 255, 255, 0.95);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        padding: 1.25rem;
+        transition: transform 320ms cubic-bezier(.2,.9,.2,1);
+        z-index: 1001;
+        display: block;
+        overflow-y: auto;
+        max-height: calc(100vh - 64px);
+        text-align: center;
     }
+
+    .nav-links li { 
+        display: block; 
+        padding: 12px 0; 
+    }
+    
+    .nav-links a { 
+        padding: 0.5rem 0; 
+        font-size: 1.1rem;
+    }
+
+    header.nav-open .nav-links { 
+        transform: translateY(0); 
+    }
+
+    /* Backdrop to dim the page when menu is open */
+    .backdrop { display: none; }
+    header.nav-open .backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.4);
+        z-index: 1000;
+    }
+}
+
+/* Hamburger button and mobile nav behavior */
+.hamburger {
+    z-index: 1002; position: relative;
+    display: none; /* hidden on larger screens */
+    background: transparent;
+    border: none;
+    padding: 8px;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.hamburger .bar {
+    display: block;
+    width: 22px;
+    height: 2.5px;
+    background: #111;
+    border-radius: 2px;
+    margin: 4px 0;
+    transition: transform 320ms cubic-bezier(.2,.9,.2,1), opacity 220ms ease;
+}
+
+/* Hamburger cross animation when open */
+.hamburger.open .bar:nth-child(1){ transform: translateY(6px) rotate(45deg); }
+.hamburger.open .bar:nth-child(2){ opacity: 0; transform: scaleX(0.2); }
+.hamburger.open .bar:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
+
+/* Improve touch targets */
+.nav-links a{ display:block; padding: 0.5rem 0.25rem; }
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .hero {
+        padding: 70px 16px;
+    }
+
+    .hero h1 { font-size: 36px; }
+    .hero p { font-size: 16px; }
+
+    .skills-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .skill-card { padding: 1.25rem; }
+
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-image { height: 160px; }
+    .project-content { padding: 1rem; }
+
+    .about-content { padding: 1.5rem; }
+    .contact-section { padding: 1.5rem; }
+    .contact-link { width: 48px; height: 48px; font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    nav { padding: 0.5rem 0.75rem; }
+    .logo { font-size: 20px; }
+
+    .hero { padding: 48px 12px; }
+    .hero h1 { font-size: 28px; }
+    .hero p { font-size: 14px; }
+
+    .container { padding: 1rem; }
+    #about h2, #skills h2, #projects h2, #contact h2 { font-size: 1.6rem; }
+
+    .skills-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .projects-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+    .project-image { height: 140px; }
+    .project-content { padding: 0.9rem; }
+
+    .tag { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+    .contact-link { width: 44px; height: 44px; font-size: 0.95rem; }
 }
 
 .hero {
