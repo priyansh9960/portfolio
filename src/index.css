@@ -45,6 +45,7 @@ h1, h2, h3 {
     font-size: 5rem;
     background: linear-gradient(to right, #ff99cc 0%, #ff6699 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 0 10px rgba(255, 102, 153, 0.5);
     margin-top: -10px;
@@ -255,3 +256,59 @@ h1, h2, h3 {
 .delay-2 { animation-delay: 2s; }
 .delay-3 { animation-delay: 3.5s; }
 .delay-4 { animation-delay: 5s; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .glow-text {
+        font-size: 2.2rem;
+    }
+    .big-text {
+        font-size: 2.8rem;
+    }
+    .rainbow-text {
+        font-size: 3.5rem;
+    }
+    .flirty-box {
+        padding: 1.5rem;
+        font-size: 1.2rem;
+    }
+    .next-btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+    .hints {
+        padding: 1rem 1.5rem;
+    }
+    .hints li {
+        font-size: 1rem;
+    }
+    .outro {
+        font-size: 1.8rem;
+        margin-top: 2rem;
+    }
+    .content-container, .garden-sky, .final-container {
+        padding: 1rem;
+        width: 95%;
+    }
+}
+
+@media (max-width: 480px) {
+    .glow-text {
+        font-size: 1.8rem;
+    }
+    .big-text {
+        font-size: 2.2rem;
+    }
+    .rainbow-text {
+        font-size: 2.8rem;
+        margin-top: -5px;
+    }
+    .flirty-box {
+        padding: 1rem;
+        font-size: 1.1rem;
+        margin: 1.5rem 0;
+    }
+    .outro {
+        font-size: 1.5rem;
+    }
+}
