@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Secret Garden 🌸</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-2-body">
+    <div class="sky-container">
+        <!-- Stars -> injected by JS -->
+    </div>
+    
+    <div class="garden-sky">
+        <h1 class="glow-text">You light up the sky...</h1>
+        <div class="flirty-box glass-box">
+            <p>"If I could rearrange the alphabet, I’d put 'U' and 'I' together... but ideally sitting in a garden like this."</p>
+        </div>
+
+        <div class="couple-image-container">
+            <img src="assets/couple.png" alt="Couple sitting in a garden looking at the sky" class="couple-img">
+        </div>
+
+        <p class="fade-in-up delay-2">I might be keeping a secret... but looking at this view, I can only think of one person with a smile as radiant as these stars.</p>
+
+        <a href="page3.html" class="next-btn fade-in-up delay-3">One last thing... 💖</a>
+    </div>
+
+    <!-- Showering Flowers Generator -->
+    <div id="flowers-container"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Init flowers for page 2
+        document.addEventListener('DOMContentLoaded', () => {
+             createFlowers();
+        });
+    </script>
+</body>
+</html>

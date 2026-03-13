@@ -10,7 +10,13 @@
    
     <header>
         <nav>
-            <a class="logo" href="#hero">PRIYANSHU</a> 
+            <a class="logo" href="#hero">PRIYANSHU</a>
+            <!-- Hamburger visible on small screens -->
+            <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
                 <ul class="nav-links">   
                 <li><a href="#hero"></a></li>
                 <li><a href="#about">About</a></li>
@@ -19,10 +25,11 @@
                 <li><a href="#contact">Contact</a></li>
                 </ul>
         </nav>
+        <div class="backdrop" aria-hidden="true"></div>
     </header>
 
     
-    <section class="hero" id="hero">
+    <section class="hero reveal" id="hero">
         <h1>Hi, I'm priyanshu singh</h1>
         <p>Full Stack Developer | Web Designer | Problem Solver</p>
         <a href="#projects" class="cta-button">View My Work</a>
@@ -30,43 +37,43 @@
     
    
     <div class="container">
-        <section id="about">
+        <section id="about" class="reveal">
             <h2>About Me</h2>
-            <div class="about-content">
+            <div class="about-content glass reveal">
                 <p>Welcome to my portfolio! I'm a passionate full-stack developer with 5+ years of experience building responsive web applications. I specialize in creating elegant solutions to complex problems using modern technologies.</p>
                 <p style="margin-top: 1rem;">When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing knowledge with the developer community.</p>
             </div>
         </section>
 
         
-        <section id="skills">
+        <section id="skills" class="reveal">
             <h2>Skills</h2>
             <p style="text-align:center; color:#666; margin-top:0.5rem;">Tip: drag the cards to reorder them (order is saved locally)</p>
             <div class="skills-grid">
-                <div class="skill-card" data-id="frontend" draggable="true" aria-grabbed="false">
+                <div class="skill-card glass reveal" data-id="frontend" draggable="true" aria-grabbed="false">
                     <h3>Frontend</h3>
                     <p>HTML5, CSS3, JavaScript, React, Vue.js, Responsive Design</p>
                 </div>
-                <div class="skill-card" data-id="databases" draggable="true" aria-grabbed="false">
+                <div class="skill-card glass reveal" data-id="databases" draggable="true" aria-grabbed="false">
                     <h3>Databases</h3>
                     <p>MySQL, PostgreSQL, MongoDB, Firebase</p>
                 </div>
-                <div class="skill-card" data-id="backend" draggable="true" aria-grabbed="false">
+                <div class="skill-card glass reveal" data-id="backend" draggable="true" aria-grabbed="false">
                     <h3>Backend</h3>
                     <p>Node.js, Python, Express, Django, RESTful APIs</p>
                 </div>
-                <div class="skill-card" data-id="tools" draggable="true" aria-grabbed="false">
+                <div class="skill-card glass reveal" data-id="tools" draggable="true" aria-grabbed="false">
                     <h3>Tools & Others</h3>
                     <p>Git, Docker, AWS, Webpack, Figma, Agile</p>
                 </div>
             </div>
         </section>
-
+ 
      
-        <section id="projects">
+        <section id="projects" class="reveal">
             <h2>Featured Projects</h2>
             <div class="projects-grid">
-                <div class="project-card">
+                <div class="project-card glass reveal">
                     <div class="project-image">Project 1</div>
                     <div class="project-content">
                         <h3>E-Commerce Platform</h3>
@@ -79,7 +86,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass reveal">
                     <div class="project-image">Project 2</div>
                     <div class="project-content">
                         <h3>Task Management App</h3>
@@ -92,7 +99,7 @@
                     </div>
                 </div>
 
-                <div class="project-card">
+                <div class="project-card glass reveal">
                     <div class="project-image">Project 3</div>
                     <div class="project-content">
                         <h3>Analytics Dashboard</h3>
@@ -108,9 +115,9 @@
         </section>
 
         
-        <section id="contact">
+        <section id="contact" class="reveal">
             <h2>Get In Touch</h2>
-            <div class="contact-section">
+            <div class="contact-section glass reveal">
                 <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">Have a project in mind? Let's collaborate!</p>
                 <p style="margin-bottom: 1.5rem;">Email: <strong>youraremineever9@email.com</strong></p>
                 <div class="contact-links">
@@ -217,6 +224,65 @@
                     card.classList.toggle('dragging');
                 }
             });
+        });
+    })();
+    </script>
+    <script>
+    // Reveal-on-scroll using IntersectionObserver (adds 'in-view' to .reveal elements)
+    (function(){
+        if (!('IntersectionObserver' in window)) {
+            // fallback: reveal all
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+            return;
+        }
+
+        const obs = new IntersectionObserver((entries)=>{
+            entries.forEach(entry=>{
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                    // optional: unobserve to keep it once revealed
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    })();
+    </script>
+    <script>
+    // Hamburger toggle: toggles header.nav-open and button state
+    (function(){
+        const hamburger = document.querySelector('.hamburger');
+        const header = document.querySelector('header');
+        if (!hamburger || !header) return;
+
+        function setOpen(open){
+            hamburger.classList.toggle('open', open);
+            header.classList.toggle('nav-open', open);
+            hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        hamburger.addEventListener('click', ()=>{
+            const isOpen = hamburger.classList.contains('open');
+            setOpen(!isOpen);
+        });
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e)=>{
+            if (e.key === 'Escape') setOpen(false);
+        });
+
+        // Close when clicking the backdrop (right-drawer overlay)
+        const backdrop = document.querySelector('.backdrop');
+        if (backdrop) backdrop.addEventListener('click', ()=> setOpen(false));
+
+        // Close when clicking outside the drawer (not on nav-links or hamburger)
+        document.addEventListener('click', (e)=>{
+            if (!header.classList.contains('nav-open')) return;
+            const navLinks = header.querySelector('.nav-links');
+            const insideDrawer = navLinks && navLinks.contains(e.target);
+            const clickedHamburger = hamburger.contains(e.target);
+            if (!insideDrawer && !clickedHamburger) setOpen(false);
         });
     })();
     </script>

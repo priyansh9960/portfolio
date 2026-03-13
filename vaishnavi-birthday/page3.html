@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday! 🎂</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page-3-body">
+    <div class="sky-container">
+        <!-- Stars -> injected by JS -->
+    </div>
+    
+    <div class="final-container">
+        <h1 class="glow-text big-text fade-in-up">Happy Birthday...</h1>
+        <h2 class="glow-text rainbow-text fade-in-up delay-1">Vaishnavi! 🎉✨</h2>
+
+        <div class="flirty-box glass-box fade-in-up delay-2">
+            <p>"Are you a magician? Because whenever I look at you, everyone else disappears."</p>
+            <p class="small-text">- Your secret admirer 🤫💖</p>
+        </div>
+
+        <div class="hints border-glow fade-in-up delay-3">
+            <h3>Here are some hints about me...</h3>
+            <ul>
+                <li>I'm always smiling when you are around.</li>
+                <li>You might have caught me looking at you a couple of times.</li>
+                <li>I really, really love your vibe. 😊</li>
+            </ul>
+        </div>
+        
+        <p class="fade-in-up delay-4 outro">Have the most amazing day ever! The world is better with you in it.</p>
+    </div>
+
+    <!-- Showering hearts & flowers -->
+    <div id="hearts-container"></div>
+    <div id="flowers-container"></div>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             createFlowers();
+             // Heart interval in css starts at load
+        });
+    </script>
+</body>
+</html>
