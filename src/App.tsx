@@ -1,20 +1,62 @@
-import React, { useState } from 'react';
-import Page1 from './components/Page1';
-import Page2 from './components/Page2';
-import Page3 from './components/Page3';
+import React, { useRef } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import About from './components/About';
+import Projects from './components/Projects';
+import Skills from './components/Skills';
+import Contact from './components/Contact';
+import SciFiBackground from './components/SciFiBackground';
+import MobileExperience from './components/MobileExperience';
+
+type SectionName = 'home' | 'about' | 'projects' | 'skills' | 'contact';
 
 const App: React.FC = () => {
-    const [currentPage, setCurrentPage] = useState<number>(1);
+    const homeRef = useRef<HTMLDivElement>(null);
+    const aboutRef = useRef<HTMLDivElement>(null);
+    const projectsRef = useRef<HTMLDivElement>(null);
+    const skillsRef = useRef<HTMLDivElement>(null);
+    const contactRef = useRef<HTMLDivElement>(null);
 
-    const handleNext = () => {
-        setCurrentPage((prev) => prev + 1);
+    const scrollToSection = (section: SectionName) => {
+        const sectionMap = {
+            home: homeRef,
+            about: aboutRef,
+            projects: projectsRef,
+            skills: skillsRef,
+            contact: contactRef
+        };
+
+        sectionMap[section].current?.scrollIntoView({ behavior: 'smooth' });
     };
 
     return (
-        <div style={{ width: '100%', height: '100%' }}>
-            {currentPage === 1 && <Page1 onNext={handleNext} />}
-            {currentPage === 2 && <Page2 onNext={handleNext} />}
-            {currentPage === 3 && <Page3 />}
+        <div className="app">
+            <SciFiBackground />
+            <Navbar scrollToSection={scrollToSection} />
+            <MobileExperience />
+
+            <div ref={homeRef} className="section">
+                <Hero
+                    onExplore={() => scrollToSection('projects')}
+                    onContact={() => scrollToSection('contact')}
+                />
+            </div>
+
+            <div ref={aboutRef} className="section">
+                <About />
+            </div>
+
+            <div ref={projectsRef} className="section">
+                <Projects />
+            </div>
+
+            <div ref={skillsRef} className="section">
+                <Skills />
+            </div>
+
+            <div ref={contactRef} className="section">
+                <Contact />
+            </div>
         </div>
     );
 };
