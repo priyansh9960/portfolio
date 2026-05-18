@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import ProfilePhoto from './ProfilePhoto';
 
 const projects = [
@@ -39,14 +39,18 @@ const stats = [
     { value: '10+', label: 'Clients' }
 ];
 
+const contacts = [
+    { code: 'EM', label: 'Email', value: 'priyanshsingh8382@gmail.com', link: 'mailto:priyanshsingh8382@gmail.com' },
+    { code: 'PH', label: 'Phone', value: '+91 8767152133', link: 'tel:+918767152133' },
+    { code: 'IN', label: 'LinkedIn', value: 'linkedin.com/in/priyanshu', link: 'https://www.linkedin.com/in/priyanshu-singh-72622324b/' },
+    { code: 'GH', label: 'GitHub', value: 'github.com/priyansh9960', link: 'https://github.com/priyansh9960' }
+];
+
 type MobilePanelId = 'mobile-home' | 'mobile-work' | 'mobile-skills' | 'mobile-contact';
 
 const MobileExperience: React.FC = () => {
-    const deckRef = useRef<HTMLDivElement | null>(null);
-
     const scrollToPanel = (panelId: MobilePanelId) => {
-        const panel = deckRef.current?.querySelector<HTMLElement>(`#${panelId}`);
-        panel?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
+        document.getElementById(panelId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     return (
@@ -62,47 +66,44 @@ const MobileExperience: React.FC = () => {
                 </div>
             </header>
 
-            <div className="mobile-swipe-hint">Swipe sideways to explore all content</div>
+            <section id="mobile-home" className="mobile-hero-card">
+                <div className="mobile-orbit" aria-hidden="true">
+                    <span />
+                    <span />
+                    <span />
+                </div>
 
-            <div className="mobile-swipe-deck" ref={deckRef} aria-label="Swipeable portfolio content">
-                <section id="mobile-home" className="mobile-screen">
-                    <div className="mobile-hero-card">
-                        <div className="mobile-orbit" aria-hidden="true">
-                            <span />
-                            <span />
-                            <span />
-                        </div>
+                <p className="mobile-kicker">Mobile command deck</p>
+                <ProfilePhoto variant="mobile" />
+                <h1>Full Stack Developer and UI/UX Designer</h1>
+                <p>
+                    I design and build responsive web products with clean interfaces, reliable APIs, and a sharp product feel.
+                </p>
 
-                        <p className="mobile-kicker">Mobile command deck</p>
-                        <ProfilePhoto variant="mobile" />
-                        <h1>Full Stack Developer and UI/UX Designer</h1>
-                        <p>
-                            I design and build responsive web products with clean interfaces, reliable APIs, and a sharp product feel.
-                        </p>
+                <div className="mobile-actions">
+                    <button type="button" onClick={() => scrollToPanel('mobile-work')}>View Work</button>
+                    <a href="mailto:priyanshsingh8382@gmail.com">Hire Me</a>
+                </div>
+            </section>
 
-                        <div className="mobile-actions">
-                            <button type="button" onClick={() => scrollToPanel('mobile-work')}>View Work</button>
-                            <a href="mailto:priyanshsingh8382@gmail.com">Hire Me</a>
-                        </div>
+            <section className="mobile-stat-strip" aria-label="Portfolio stats">
+                {stats.map((stat) => (
+                    <div key={stat.label}>
+                        <strong>{stat.value}</strong>
+                        <span>{stat.label}</span>
                     </div>
+                ))}
+            </section>
 
-                    <section className="mobile-stat-strip" aria-label="Portfolio stats">
-                        {stats.map((stat) => (
-                            <div key={stat.label}>
-                                <strong>{stat.value}</strong>
-                                <span>{stat.label}</span>
-                            </div>
-                        ))}
-                    </section>
-                </section>
+            <section id="mobile-work" className="mobile-panel">
+                <div className="mobile-section-head">
+                    <span>01</span>
+                    <h2>Selected Missions</h2>
+                </div>
 
-                {projects.map((project, index) => (
-                    <section
-                        id={index === 0 ? 'mobile-work' : undefined}
-                        className="mobile-screen"
-                        key={project.code}
-                    >
-                        <article className="mobile-project-card mobile-swipe-card">
+                <div className="mobile-project-list">
+                    {projects.map((project) => (
+                        <article className="mobile-project-card" key={project.code}>
                             <span>{project.code}</span>
                             <h3>{project.title}</h3>
                             <p>{project.text}</p>
@@ -112,33 +113,40 @@ const MobileExperience: React.FC = () => {
                                 ))}
                             </div>
                         </article>
-                    </section>
-                ))}
+                    ))}
+                </div>
+            </section>
 
-                <section id="mobile-skills" className="mobile-screen">
-                    <div className="mobile-panel mobile-swipe-card">
-                        <div className="mobile-section-head">
-                            <span>02</span>
-                            <h2>Core Signals</h2>
-                        </div>
+            <section id="mobile-skills" className="mobile-panel">
+                <div className="mobile-section-head">
+                    <span>02</span>
+                    <h2>Core Signals</h2>
+                </div>
 
-                        <div className="mobile-skill-grid">
-                            {skills.map((skill) => (
-                                <span key={skill}>{skill}</span>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <div className="mobile-skill-grid">
+                    {skills.map((skill) => (
+                        <span key={skill}>{skill}</span>
+                    ))}
+                </div>
+            </section>
 
-                <section id="mobile-contact" className="mobile-screen">
-                    <div className="mobile-transmission mobile-swipe-card">
-                        <span>03</span>
-                        <h2>Start a Build</h2>
-                        <p>Open for freelance projects, product UI redesigns, and full-stack web applications.</p>
-                        <a href="mailto:priyanshsingh8382@gmail.com">priyanshsingh8382@gmail.com</a>
-                    </div>
-                </section>
-            </div>
+            <section id="mobile-contact" className="mobile-transmission">
+                <span>03</span>
+                <h2>Start a Build</h2>
+                <p>Open for freelance projects, product UI redesigns, and full-stack web applications.</p>
+
+                <div className="mobile-contact-list">
+                    {contacts.map((contact) => (
+                        <a href={contact.link} key={contact.label}>
+                            <strong>{contact.code}</strong>
+                            <span>
+                                <small>{contact.label}</small>
+                                {contact.value}
+                            </span>
+                        </a>
+                    ))}
+                </div>
+            </section>
 
             <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
                 <button type="button" onClick={() => scrollToPanel('mobile-home')}>Home</button>

@@ -4,9 +4,9 @@ import Reveal from './Reveal';
 const Contact: React.FC = () => {
     const contacts = [
         { icon: 'EM', label: 'Email', value: 'priyanshsingh8382@gmail.com', link: 'mailto:priyanshsingh8382@gmail.com' },
+        { icon: 'PH', label: 'Phone', value: '+91 8767152133', link: 'tel:+918767152133' },
         { icon: 'IN', label: 'LinkedIn', value: 'linkedin.com/in/priyanshu', link: 'https://www.linkedin.com/in/priyanshu-singh-72622324b/' },
-        { icon: 'GH', label: 'GitHub', value: 'github.com/priyansh9960', link: 'https://github.com/priyansh9960' },
-        { icon: 'TW', label: 'Twitter', value: '@priyanshu', link: 'https://twitter.com/priyanshu' }
+        { icon: 'GH', label: 'GitHub', value: 'github.com/priyansh9960', link: 'https://github.com/priyansh9960' }
     ];
 
     return (
